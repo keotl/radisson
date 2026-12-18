@@ -49,7 +49,7 @@ object FieldDropDetector extends Logging {
       typeName: String,
       originalJson: Json,
       decoded: T
-  ): Unit = {
+  ): Boolean = {
     val reEncoded = decoded.asJson
     val dropped = findDroppedFields(originalJson, reEncoded)
     if (dropped.nonEmpty) {
@@ -59,5 +59,6 @@ object FieldDropDetector extends Logging {
         dropped.mkString(", ")
       )
     }
+    dropped.nonEmpty
   }
 }
